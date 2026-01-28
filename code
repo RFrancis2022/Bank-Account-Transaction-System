@@ -1,0 +1,64 @@
+# Create a class BankAccount with attributes: owner, balance (default 0).
+# Add a method deposit(amount) that increases balance.
+# Add a method withdraw(amount) that decreases balance (only if enough money).
+# Test it with deposits and withdrawals.
+
+class BankAccount(object):
+
+    def __init__(self, owner:str, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+
+    def deposit(self, amount):
+        print(f"Current Balance: {self.balance}")
+
+        if amount <= 0:
+            return (f"You can't deposit Zero or less than zero\n New_Account_Balance: {self.balance}")
+        else:
+            # print(f"Current Balance: {self.balance}")
+            self.balance += amount
+            return (f"Amount deposited: {amount}\nNew_Account_Balance: {self.balance}")
+        
+
+    def withdrawal(self, amount):
+        print(f"Current Balance: {self.balance}")
+
+        if amount > self.balance:
+            return(f"Insufficient Balance\nNew_Account_Balance: {self.balance}")
+        
+        elif amount <= 0:
+            return f"❌ Invalid withdrawal amount.\nBalance: {self.balance}"
+       
+        else:
+            # print(f"Current Balance: {self.balance}")
+            self.balance -= amount
+            return(f"Amount withdrawn: {amount}\nNew_Account_Balance: {self.balance}")
+        
+
+transaction1 = BankAccount("Ashish")
+# transaction2 = BankAccount("Manish", 200)
+
+while True:
+    print("************************************************")
+    print("*********WELCOME TO RBC BANK********************")
+    print("************************************************")
+    print("\n1. Deposit: \n2. Withdrawal: \n3. Exit\n")
+    choice = int(input("Select your transaction option: "))
+
+    if choice == 3:
+        break
+    if choice == 1:
+        dep_amount = int(input("Please enter deposit amount: "))
+        print(transaction1.deposit(dep_amount))
+        
+    elif choice == 2:
+        with_amount = int(input("Please enter withdrawal amount: "))
+        print(transaction1.withdrawal(with_amount))
+        
+
+    else: 
+        print("Invalid choice. Try again")
+
+
+
